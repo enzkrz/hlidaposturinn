@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: "23 0 * * *"   # 00:23 UTC, which is 00:23 in Iceland
     - cron: "47 5 * * *"   # backup run at 05:47 in case the first is skipped
+    - cron: "17 2 * * *"   # more backups: GitHub sometimes delays or skips scheduled runs
+    - cron: "37 3 * * *"
+    - cron: "13 7 * * *"
+    - cron: "41 9 * * *"
   workflow_dispatch:
 
 permissions:
