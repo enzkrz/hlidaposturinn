@@ -12,6 +12,28 @@ const fp = (f) => createHash("md5").update(readFileSync(join(dirname(fileURLToPa
 const site = JSON.parse(readFileSync(join(ROOT, "site.json"), "utf8"));
 
 // ---------- helpers ----------
+// Paragraphs in texti: a paragraph starting with "- " is a list item; a leading clock time in it is shown in bold.
+// Consecutive items form one list (used for programmes such as "16:30 Veitingasalan opnar").
+function renderParas(paras) {
+  const out = [];
+  let items = [];
+  const flush = () => {
+    if (items.length) out.push(`<ul class="schedule">${items.join("")}</ul>`);
+    items = [];
+  };
+  for (const t of paras) {
+    if (t.startsWith("- ")) {
+      const m = t.slice(2).match(/^(\d{1,2}[:.]\d{2})\s+(.*)$/s);
+      items.push(m ? `<li><strong>${esc(m[1])}</strong> ${esc(m[2])}</li>` : `<li>${esc(t.slice(2))}</li>`);
+    } else {
+      flush();
+      out.push(`<p>${esc(t)}</p>`);
+    }
+  }
+  flush();
+  return out.join("\n            ");
+}
+
 const esc = (s = "") =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -206,7 +228,7 @@ function card(e, { muted = false, week = "", helgin = false, root = "", tile = t
         <div class="more${e.img ? (wide ? " has-img is-wide" : " has-img") : ""}">
           ${e.img && wide ? `<img src="${root}images/${esc(e.img)}" alt="Veggspjald: ${esc(e.title)}" width="${dim.w}" height="${dim.h}" loading="lazy">` : ""}
           <div class="more-text">
-            ${paras.map((t) => `<p>${esc(t)}</p>`).join("\n            ")}
+            ${renderParas(paras)}
             ${e.link ? `<a class="btn ${e.action ? "btn-action" : "btn-outline"}" href="${esc(e.link)}" rel="noopener">${esc(e.action || "Skoða á vefnum")} <span aria-hidden="true">→</span></a>` : ""}
           </div>
           ${e.img && !wide ? `<img src="${root}images/${esc(e.img)}" alt="Veggspjald: ${esc(e.title)}" loading="lazy">` : ""}

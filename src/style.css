@@ -302,3 +302,8 @@ body { background: var(--page); }
   .chip { padding: 7px 13px; }
   .week { margin-top: 22px; font-size: 21px; }
 }
+
+/* Programme lists inside an opened card ("- 16:30 …" lines in texti). */
+.more-text .schedule { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.more-text .schedule li { display: grid; grid-template-columns: 3.4em 1fr; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.more-text .schedule strong { color: var(--blue); font-variant-numeric: tabular-nums; }
