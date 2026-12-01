@@ -251,7 +251,7 @@ body { background: var(--page); }
 .card[data-cat="kirkja"] .tag i { background: #7a6a9e; }
 .card[data-cat="ithrottir"] .tag i, .card[data-cat="iprottir"] .tag i { background: #d0392f; }
 .card[data-cat="skemmtun"] .tag i { background: #b5527a; }
-.card[data-cat="menning"] .tag i { background: #2f8f9d; }
+.card[data-cat="menning"] .tag i, .card[data-cat="tonleikar"] .tag i { background: #2f8f9d; }
 .card[data-cat="samfelag"] .tag i { background: #d99b44; }
 .card[data-cat="markadur"] .tag i { background: #b5793a; }
 .card[data-cat="i-nagrenninu"] .tag i { background: #9aa1ab; }
@@ -267,7 +267,7 @@ body { background: var(--page); }
 .card[data-cat="kirkja"] { --c: #7a6a9e; --c-tint: #ece8f4; --c-ink: #54457a; }
 .card[data-cat="ithrottir"] { --c: #d0392f; --c-tint: #fbe4e1; --c-ink: #8f2018; }
 .card[data-cat="skemmtun"] { --c: #b5527a; --c-tint: #f6e4ec; --c-ink: #7d3358; }
-.card[data-cat="menning"] { --c: #2f8f9d; --c-tint: #dff0f2; --c-ink: #1b6772; }
+.card[data-cat="menning"], .card[data-cat="tonleikar"] { --c: #2f8f9d; --c-tint: #dff0f2; --c-ink: #1b6772; }
 .card[data-cat="samfelag"] { --c: #d99b44; --c-tint: #f9ebd6; --c-ink: #8a5a13; }
 .card[data-cat="markadur"] { --c: #b5793a; --c-tint: #f5e8da; --c-ink: #7d4f1c; }
 .card[data-cat="i-nagrenninu"] { --c: #9aa1ab; --c-tint: #eceef1; --c-ink: #5a626d; }
