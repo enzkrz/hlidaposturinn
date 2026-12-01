@@ -132,7 +132,7 @@ const events = readCsv(join(ROOT, "data/events.csv"))
     }
     const end = parseDate(r.lykur) || date;
     return { date, end: end < date ? date : end, time: r.klukkan, title: r.titill, place: r.stadur,
-      tag: r.flokkur, desc: r.lysing, link: r.hlekkur, more: r.texti, img: r.mynd, action: r.hnappur };
+      tag: r.flokkur, label: r.merki || r.flokkur, desc: r.lysing, link: r.hlekkur, more: r.texti, img: r.mynd, action: r.hnappur };
   })
   .filter((e) => e && e.title);
 
@@ -195,7 +195,7 @@ function card(e, { muted = false, week = "", helgin = false, root = "", tile = t
   // Happening today (or a multi-day event that is under way): blue frame and a blue date tile.
   const now = !muted && n <= todayN && toDay(e.end) >= todayN && !(isCourse(e) && n < todayN);
   const nowLabel = n === todayN ? "Í DAG" : "Í GANGI";
-  const tagHtml = e.tag ? `<span class="tag${tagCls}"><i></i>${esc(e.tag)}</span>` : "";
+  const tagHtml = e.tag ? `<span class="tag${tagCls}"><i></i>${esc(e.label)}</span>` : "";
   const facts = e.place || when || tagHtml ? `<p class="meta">${when ? `<strong class="when">${esc(when)}</strong>` : ""}${e.place ? `<span class="place">${esc(e.place)}</span>` : ""}${tagHtml}</p>` : "";
   const tileHtml = `
       <div class="tile${weekend ? " is-weekend" : ""}${now ? " is-now" : ""}" aria-label="${now ? (n === todayN ? "Í dag, " : "Í gangi, ") : ""}${esc(WD[dow(n)])} ${+e.date.slice(8, 10)}. ${esc(MON[+e.date.slice(5, 7) - 1])}">
