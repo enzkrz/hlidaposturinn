@@ -155,12 +155,19 @@ const notices = existsSync(join(ROOT, "data/tilkynningar.csv"))
       .filter((n) => n.title && n.to && (!n.from || toDay(n.from) <= todayN) && toDay(n.to) >= todayN)
       .sort((a, b) => a.to.localeCompare(b.to))
   : [];
-const noticeHtml = notices.length ? `
-    <aside class="notices" aria-label="Tilkynningar">
-${notices.map((n) => `      <div class="notice">
+const NOTICE_SHOWN = 2; // more than this are folded into "Sjá fleiri tilkynningar" so the events stay near the top
+const noticeCard = (n) => `      <div class="notice">
         <p class="notice-head"><strong>${esc(n.title)}</strong><span class="until">til ${fmtLong(n.to)}</span></p>${n.text ? `
         <p class="notice-text">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">Nánar →</a>` : ""}</p>` : ""}
-      </div>`).join("\n")}
+      </div>`;
+const noticeRest = notices.slice(NOTICE_SHOWN);
+const noticeHtml = notices.length ? `
+    <aside class="notices" aria-label="Tilkynningar">
+${notices.slice(0, NOTICE_SHOWN).map(noticeCard).join("\n")}${noticeRest.length ? `
+      <details class="notices-more">
+        <summary>Sjá ${noticeRest.length} ${noticeRest.length === 1 ? "tilkynningu" : "tilkynningar"} í viðbót</summary>
+${noticeRest.map(noticeCard).join("\n")}
+      </details>` : ""}
     </aside>` : "";
 
 // Width and height of a JPEG or PNG in data/images (no dependencies); null if unknown.
