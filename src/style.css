@@ -307,3 +307,10 @@ body { background: var(--page); }
 .more-text .schedule { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
 .more-text .schedule li { display: grid; grid-template-columns: 3.4em 1fr; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--ink); }
 .more-text .schedule strong { color: var(--blue); font-variant-numeric: tabular-nums; }
+
+/* Notices beyond the first two are folded away. */
+.notices-more { display: grid; gap: 10px; }
+.notices-more > summary { cursor: pointer; list-style: none; width: fit-content; padding: 6px 4px; font-size: 14px; font-weight: 600; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.notices-more > summary::-webkit-details-marker { display: none; }
+.notices-more[open] > summary { margin-bottom: 0; }
+.notices-more[open] > .notice { margin-top: 0; }
