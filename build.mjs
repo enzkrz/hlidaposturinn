@@ -286,6 +286,7 @@ ${main}
     </div>
   </footer>
 ${page === "index" ? `  <script src="${root}site.js?v=${fp("src/site.js")}" defer></script>` : ""}
+  <script data-goatcounter="https://hlidaposturinn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 `;
