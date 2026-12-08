@@ -13,7 +13,7 @@
   --blue-on-dark: #d3dee6;
   --ink-muted: #5c5951;
   --ink-faint: #726f66;
-  --yellow: #d99b44;
+  --yellow: #e3a650;
   --yellow-tint: #f9ebd6;
   --weekend: #a9432a;
   --weekend-tint: #f6e4db;
@@ -37,7 +37,7 @@ h1, h2, h3, p { margin: 0; }
 .top nav { display: flex; gap: 6px; flex-wrap: wrap; }
 .top nav a { padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--blue-on-dark); }
 .top nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
-.top nav a[aria-current="page"] { background: #e3a650; color: var(--blue); font-weight: 600; }
+.top nav a[aria-current="page"] { background: var(--yellow); color: var(--blue); font-weight: 600; }
 
 /* hero */
 .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 40px var(--gutter) 44px; border-bottom: 1px solid var(--border); }
@@ -252,7 +252,7 @@ body { background: var(--page); }
 .card[data-cat="ithrottir"] .tag i, .card[data-cat="iprottir"] .tag i { background: #d0392f; }
 .card[data-cat="skemmtun"] .tag i { background: #b5527a; }
 .card[data-cat="menning"] .tag i { background: #2f8f9d; }
-.card[data-cat="samfelag"] .tag i { background: #d99b44; }
+.card[data-cat="samfelag"] .tag i { background: #e3a650; }
 .card[data-cat="markadur"] .tag i { background: #b5793a; }
 .card[data-cat="i-nagrenninu"] .tag i { background: #9aa1ab; }
 .card[data-cat="namskeid"] .tag i { background: #2b6ea3; }
@@ -268,7 +268,7 @@ body { background: var(--page); }
 .card[data-cat="ithrottir"] { --c: #d0392f; --c-tint: #fbe4e1; --c-ink: #8f2018; }
 .card[data-cat="skemmtun"] { --c: #b5527a; --c-tint: #f6e4ec; --c-ink: #7d3358; }
 .card[data-cat="menning"] { --c: #2f8f9d; --c-tint: #dff0f2; --c-ink: #1b6772; }
-.card[data-cat="samfelag"] { --c: #d99b44; --c-tint: #f9ebd6; --c-ink: #8a5a13; }
+.card[data-cat="samfelag"] { --c: #e3a650; --c-tint: #f9ebd6; --c-ink: #8a5a13; }
 .card[data-cat="markadur"] { --c: #b5793a; --c-tint: #f5e8da; --c-ink: #7d4f1c; }
 .card[data-cat="i-nagrenninu"] { --c: #9aa1ab; --c-tint: #eceef1; --c-ink: #5a626d; }
 .card[data-cat="namskeid"] { --c: #2b6ea3; --c-tint: #e0ecf6; --c-ink: #1c4f7a; }
