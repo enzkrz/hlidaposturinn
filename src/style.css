@@ -315,3 +315,5 @@ body { background: var(--page); }
 .notices-more[open] > summary { margin-bottom: 0; }
 .notices-more[open] > .notice { margin-top: 0; }
 .day:has(.day-rel) { gap: 0.45em; }
+.day.is-today .day-rel { display: inline-flex; align-items: center; gap: 0.4em; }
+.day.is-today .day-rel::before { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--yellow); }
