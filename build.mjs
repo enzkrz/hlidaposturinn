@@ -191,7 +191,10 @@ function imgSize(name) {
 function dayHeading(date) {
   const n = toDay(date);
   const weekend = [0, 6].includes(dow(n)) || isHoliday(date);
-  return `      <h3 class="day${weekend ? " is-weekend" : ""}${n === todayN ? " is-today" : ""}" data-day="${date}">${WDLONG[dow(n)]} ${+date.slice(8, 10)}. ${MONTH_NAMES[+date.slice(5, 7) - 1]}${n === todayN ? ' <span class="today-flag">Í dag</span>' : ""}</h3>\n`;
+  const label = `${WDLONG[dow(n)]} ${+date.slice(8, 10)}. ${MONTH_NAMES[+date.slice(5, 7) - 1]}`;
+  const rel = n === todayN ? "Í dag" : n === todayN + 1 ? "Á morgun" : "";
+  const text = rel ? `<span class="day-rel">${rel}</span><span class="day-sep">·</span>${label.toLowerCase()}` : label;
+  return `      <h3 class="day${weekend ? " is-weekend" : ""}${n === todayN ? " is-today" : ""}" data-day="${date}">${text}</h3>\n`;
 }
 
 function card(e, { muted = false, week = "", helgin = false, root = "", tile = true } = {}) {
