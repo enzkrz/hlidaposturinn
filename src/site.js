@@ -1,5 +1,49 @@
 // Small progressive enhancements. The site works without this file.
 (function () {
+  // The page is built on a schedule that GitHub sometimes runs hours late. If the visitor's date
+  // (Reykjavík = UTC) is past the build date, bring "today" up to date here: drop finished events
+  // and notices, move the "Í dag" / "Á morgun" labels and roll the week headings over.
+  var built = document.documentElement.getAttribute("data-built");
+  var today = new Date().toISOString().slice(0, 10);
+  var dayN = function (d) { return Math.round(Date.parse(d + "T00:00:00Z") / 864e5); };
+  var monday = function (n) { return n - ((n + 3) % 7); }; // day 0 (1970-01-01) was a Thursday
+  if (built && today > built) {
+    var t = dayN(today);
+    [].forEach.call(document.querySelectorAll(".card[data-end]"), function (c) {
+      if (c.dataset.end < today) c.remove();
+    });
+    [].forEach.call(document.querySelectorAll(".notice[data-to]"), function (n) {
+      if (n.dataset.to < today) n.remove();
+    });
+    [].forEach.call(document.querySelectorAll(".notices, .notices-more"), function (a) {
+      if (!a.querySelector(".notice")) a.remove();
+    });
+    [].forEach.call(document.querySelectorAll(".day[data-day]"), function (h) {
+      var n = dayN(h.dataset.day), label = h.dataset.label;
+      if (n < t) { h.remove(); return; }
+      var rel = n === t ? "Í dag" : n === t + 1 ? "Á morgun" : "";
+      h.classList.toggle("is-today", n === t);
+      h.textContent = "";
+      if (!rel) { h.textContent = label; return; }
+      var r = document.createElement("span"); r.className = "day-rel"; r.textContent = rel;
+      var s = document.createElement("span"); s.className = "day-sep"; s.textContent = "·";
+      h.append(r, s, label.toLowerCase());
+    });
+    // A new week has started since the build: "Næsta vika" is now "Þessi vika".
+    if (monday(t) > monday(dayN(built))) {
+      var next = document.querySelector('.group[data-group="next"]');
+      var cur = document.querySelector('.group[data-group="this"]');
+      if (next) {
+        if (cur) [].forEach.call(next.querySelectorAll(".card, .day, .year-break"), function (el) { cur.appendChild(el); });
+        else { next.dataset.group = "this"; next.querySelector(".week").textContent = "Þessi vika"; cur = next; }
+      }
+      if (cur) [].forEach.call(cur.querySelectorAll(".card"), function (c) { c.dataset.week = "this"; });
+    }
+    [].forEach.call(document.querySelectorAll(".group"), function (g) {
+      if (!g.querySelector(".card")) g.remove();
+    });
+  }
+
   // Filter chips on the homepage (Allt / Þessi vika / Námskeið).
   var bar = document.querySelector(".filters[hidden]");
   if (bar) {
