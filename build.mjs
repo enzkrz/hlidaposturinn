@@ -156,7 +156,7 @@ const notices = existsSync(join(ROOT, "data/tilkynningar.csv"))
       .sort((a, b) => a.to.localeCompare(b.to))
   : [];
 const NOTICE_SHOWN = 2; // more than this are folded into "Sjá fleiri tilkynningar" so the events stay near the top
-const noticeCard = (n) => `      <div class="notice">
+const noticeCard = (n) => `      <div class="notice" data-to="${n.to}">
         <p class="notice-head"><strong>${esc(n.title)}</strong><span class="until">til ${fmtLong(n.to)}</span></p>${n.text ? `
         <p class="notice-text">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">Nánar →</a>` : ""}</p>` : ""}
       </div>`;
@@ -194,7 +194,7 @@ function dayHeading(date) {
   const label = `${WDLONG[dow(n)]} ${+date.slice(8, 10)}. ${MONTH_NAMES[+date.slice(5, 7) - 1]}`;
   const rel = n === todayN ? "Í dag" : n === todayN + 1 ? "Á morgun" : "";
   const text = rel ? `<span class="day-rel">${rel}</span><span class="day-sep">·</span>${label.toLowerCase()}` : label;
-  return `      <h3 class="day${weekend ? " is-weekend" : ""}${n === todayN ? " is-today" : ""}" data-day="${date}">${text}</h3>\n`;
+  return `      <h3 class="day${weekend ? " is-weekend" : ""}${n === todayN ? " is-today" : ""}" data-day="${date}" data-label="${esc(label)}">${text}</h3>\n`;
 }
 
 function card(e, { muted = false, week = "", helgin = false, root = "", tile = true } = {}) {
@@ -218,7 +218,7 @@ function card(e, { muted = false, week = "", helgin = false, root = "", tile = t
         ${facts}
         ${e.desc ? `<p class="desc">${esc(e.desc)}</p>` : ""}
       </div>`;
-  const attrs = `data-cat="${slug(e.tag || "")}" data-date="${e.date}" data-week="${week}"${helgin ? ' data-helgin="1"' : ""}${isCourse(e) ? ' data-course="1"' : ""}`;
+  const attrs = `data-cat="${slug(e.tag || "")}" data-date="${e.date}" data-end="${e.end}" data-week="${week}"${helgin ? ' data-helgin="1"' : ""}${isCourse(e) ? ' data-course="1"' : ""}`;
   const dim = e.img ? imgSize(e.img) : null;
   const wide = !!dim && dim.w / dim.h > 1.3;
   const paras = (e.more || "").split("||").map((t) => t.trim()).filter(Boolean);
@@ -259,7 +259,7 @@ function layout({ page, title, root, hero, main }) {
     `<a href="${root}${href}"${id === page ? ' aria-current="page"' : ""}>${label}</a>`).join("");
   const fullTitle = page === "index" ? site.name : `${title} · ${site.name}`;
   return `<!doctype html>
-<html lang="is">
+<html lang="is" data-built="${TODAY}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
