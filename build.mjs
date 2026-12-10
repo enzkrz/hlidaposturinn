@@ -120,7 +120,8 @@ const slug = (s) =>
   s.toLowerCase().replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").replace(/ö/g, "o")
     .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const isCourse = (e) => slug(e.tag || "") === "namskeid";
+// A course is flokkur "Námskeið", or another flokkur (for its colour) with merki "Námskeið".
+const isCourse = (e) => slug(e.tag || "") === "namskeid" || slug(e.label || "") === "namskeid";
 
 // ---------- data ----------
 const events = readCsv(join(ROOT, "data/events.csv"))
