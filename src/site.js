@@ -68,6 +68,15 @@
         }
         d.hidden = !any;
       });
+      // Likewise the "2027" divider, if none of the cards after it are visible.
+      [].forEach.call(document.querySelectorAll(".year-break"), function (y) {
+        var el = y.nextElementSibling, any = false;
+        while (el && !el.classList.contains("year-break")) {
+          if (el.classList.contains("card") && !el.hidden) { any = true; break; }
+          el = el.nextElementSibling;
+        }
+        y.hidden = !any;
+      });
     });
   }
   // Until a mailing list is connected (signupAction in site.json), the form only explains itself.

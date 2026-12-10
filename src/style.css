@@ -182,7 +182,7 @@ details[open] .chev { margin-top: 3px; transform: rotate(-135deg); }
 .year-break::before, .year-break::after { content: ""; flex: 1; height: 2px; border-radius: 1px; background: var(--yellow); }
 
 /* Filters set [hidden]; make sure no display rule on cards or groups overrides it. */
-.card[hidden], .group[hidden] { display: none !important; }
+.card[hidden], .group[hidden], .year-break[hidden] { display: none !important; }
 .hero-none { padding: 0; border-bottom: 0; }
 
 /* Notices (tilkynningar): short-lived practical info, e.g. road closures. */
