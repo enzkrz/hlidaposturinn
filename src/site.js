@@ -29,6 +29,28 @@
       var s = document.createElement("span"); s.className = "day-sep"; s.textContent = "·";
       h.append(r, s, label.toLowerCase());
     });
+    // Events that started before today and are still on go under today's heading, as in a fresh build.
+    var still = [].filter.call(document.querySelectorAll('.group:not([data-group="running"]) .card[data-date]'), function (c) {
+      return c.dataset.date < today;
+    });
+    if (still.length) {
+      var th = document.querySelector(".day.is-today");
+      if (!th) {
+        var WD = ["Sunnudagur", "Mánudagur", "Þriðjudagur", "Miðvikudagur", "Fimmtudagur", "Föstudagur", "Laugardagur"];
+        var MO = ["janúar", "febrúar", "mars", "apríl", "maí", "júní", "júlí", "ágúst", "september", "október", "nóvember", "desember"];
+        var dd = new Date(today + "T12:00:00Z");
+        var label = WD[dd.getUTCDay()] + " " + dd.getUTCDate() + ". " + MO[dd.getUTCMonth()];
+        th = document.createElement("h3");
+        th.className = "day is-today"; th.dataset.day = today; th.dataset.label = label;
+        var r1 = document.createElement("span"); r1.className = "day-rel"; r1.textContent = "Í dag";
+        var s1 = document.createElement("span"); s1.className = "day-sep"; s1.textContent = "·";
+        th.append(r1, s1, label.toLowerCase());
+        var g = still[0].closest(".group");
+        g.insertBefore(th, g.querySelector(".week").nextSibling);
+      }
+      var after = th;
+      still.forEach(function (c) { after.after(c); after = c; });
+    }
     // A new week has started since the build: "Næsta vika" is now "Þessi vika".
     if (monday(t) > monday(dayN(built))) {
       var next = document.querySelector('.group[data-group="next"]');
