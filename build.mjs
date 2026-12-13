@@ -337,9 +337,11 @@ ${(() => {
         let prev = "";
         return list.map((e) => {
           const n = toDay(e.date);
-          const headed = k !== "running" && n >= todayN;
-          const dayBrk = headed && e.date !== prev ? dayHeading(e.date) : "";
-          if (headed) prev = e.date;
+          // An event that started earlier and is still on (e.g. a weekend market) sits under today.
+          const hd = n < todayN ? TODAY : e.date;
+          const headed = k !== "running";
+          const dayBrk = headed && hd !== prev ? dayHeading(hd) : "";
+          if (headed) prev = hd;
           const y = +e.date.slice(0, 4);
           const brk = k !== "running" && y > yr ? `      <div class="year-break"><span>${y}</span></div>\n` : "";
           if (k !== "running" && y > yr) yr = y;
