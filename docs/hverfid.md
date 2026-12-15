@@ -11,7 +11,7 @@ Samkvæmt skilgreiningu Reykjavíkurborgar, eins og hún kemur fram í formála 
 - **Suður:** sjór (Fossvogur)
 - **Norður:** Hverfisgata og Laugavegur, austan Rauðarárstígs
 
-Öskjuhlíð, Perlan og Nauthólsvík eru innan borgarhlutans, sem og svæðið norðan Miklabrautar upp að Hlemmi.
+Öskjuhlíð, Perlan og Nauthólsvík eru innan borgarhlutans, sem og svæðið norðan Miklabrautar upp að Hlemmi. Hlíðarendi (Valur) er hins vegar vestan Nauthólsvegar og tilheyrir borgarhluta Miðborgar.
 
 ## Hverfishlutar
 
