@@ -453,14 +453,14 @@ ${list.map((r) => {
   const main = `
   <div class="wrap prose">
     <h2>Hvað er þetta?</h2>
-    <p>${esc(site.name)} er yfirlit yfir það sem er að gerast í Hlíðunum í Reykjavík: tónleikar, messur, íþróttaleikir, markaðir, námskeið, upplestrar, sýningar og annað sem er opið íbúum hverfisins. Upplýsingum er safnað frá kirkjum, félögum, íþróttafélögum, skólum og menningarhúsum í hverfinu og úr ábendingum sem berast, og síðan er uppfærð jafnóðum.</p>
+    <p>${esc(site.name)} er yfirlit yfir viðburði og annað markvert sem er að gerast í Hlíðunum í Reykjavík: tónleikar, messur, íþróttaleikir, markaðir, námskeið, upplestrar, sýningar og annað sem er opið íbúum hverfisins. Upplýsingum er safnað frá viðkomandi aðilum og með ábendingum sem berast. Síðan er uppfærð daglega.</p>
     <h2>Hvaða svæði?</h2>
     <p>Miðað er við borgarhluta 3, Hlíðar, eins og Reykjavíkurborg skilgreinir hann. Mörkin eru Snorrabraut og Nauthólsvegur í vestri, Kringlumýrarbraut í austri, Hverfisgata og Laugavegur austan Rauðarárstígs í norðri og sjórinn við Fossvog í suðri.</p>
-    <p>Innan þeirra eru Norðurmýri, Holtin, Klambratún, Hlíðarnar og Suðurhlíðar, svæðið við Hlemm og Öskjuhlíð með Perlunni og Nauthólsvík. Viðburðir rétt utan markanna sem gagnast íbúum eru stundum með, og þá oftast merktir „Í nágrenninu“. Það á til dæmis við um Hlíðarenda, sem er vestan Nauthólsvegar og tilheyrir því Miðborginni, en starf Vals er nátengt hverfinu.</p>
+    <p>Innan þeirra eru Norðurmýri, Holtin, Klambratún, Hlíðarnar og Suðurhlíðar, svæðið við Hlemm og Öskjuhlíð með Perlunni og Nauthólsvík. Hlíðarendahverfið fær einnig að vera með.</p>
     <h2>Hvað fer á síðuna?</h2>
-    <p>Viðburðir sem eru opnir almenningi og eiga erindi við fólk í hverfinu, hvort sem þeir eru stórir eða smáir. Lokaðir fundir og einkasamkvæmi fara ekki á síðuna, og ekki heldur auglýsingar, tilboð eða útsölur. Tilkynningar efst á forsíðunni eru fyrir það sem varðar marga í hverfinu í einhvern tíma, svo sem lokanir gatna eða fjáröflun hverfisfélaga.</p>
+    <p>Viðburðir sem eru opnir almenningi og eiga erindi við fólk í hverfinu, hvort sem þeir eru stórir eða smáir. Lokaðir fundir og einkasamkvæmi fara ekki á síðuna, og ekki heldur auglýsingar, tilboð eða annað þess háttar. Tilkynningar efst á forsíðunni eru fyrir það sem varðar marga í hverfinu í einhvern tíma, svo sem lokanir gatna eða fjáröflun hverfisfélaga.</p>
     <h2>Senda ábendingu</h2>
-    <p>Veistu um viðburð, opnun eða breytingu í hverfinu? Sendu línu á <a href="mailto:${esc(site.tipEmail)}">${esc(site.tipEmail)}</a> og nefndu hvað, hvar og hvenær.</p>
+    <p>Veistu um viðburð, opnun eða eitthvað annað sem er að gerast í hverfinu? Sendu línu á <a href="mailto:${esc(site.tipEmail)}">${esc(site.tipEmail)}</a> og nefndu hvað, hvar og hvenær.</p>
 ${site.showDirectory ? `    <h2>Þjónustuskráin</h2>
     <p>Þjónustuskráin er handunnin og uppfærð nokkrum sinnum á ári. Vantar stað eða þarf að laga upplýsingar? Láttu vita.</p>
 ` : ""}${site.signupAction ? `    <h2>Póstlistinn</h2>
