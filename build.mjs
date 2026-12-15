@@ -456,7 +456,7 @@ ${list.map((r) => {
     <p>${esc(site.name)} er yfirlit yfir viðburði og annað markvert sem er að gerast í Hlíðunum í Reykjavík: tónleikar, messur, íþróttaleikir, markaðir, námskeið, upplestrar, sýningar og annað sem er opið íbúum hverfisins. Upplýsingum er safnað frá viðkomandi aðilum og með ábendingum sem berast. Síðan er uppfærð daglega.</p>
     <h2>Hvaða svæði?</h2>
     <p>Miðað er við borgarhluta 3, Hlíðar, eins og Reykjavíkurborg skilgreinir hann. Mörkin eru Snorrabraut og Nauthólsvegur í vestri, Kringlumýrarbraut í austri, Hverfisgata og Laugavegur austan Rauðarárstígs í norðri og sjórinn við Fossvog í suðri.</p>
-    <p>Innan þeirra eru Norðurmýri, Holtin, Klambratún, Hlíðarnar og Suðurhlíðar, svæðið við Hlemm og Öskjuhlíð með Perlunni og Nauthólsvík. Hlíðarendahverfið fær einnig að vera með.</p>
+    <p>Innan þeirra eru Norðurmýri, Holtin, Klambratún, Hlíðarnar og Suðurhlíðar, svæðið við Hlemm og Öskjuhlíð með Perlunni og Nauthólsvík. Hlíðarendahverfið fær einnig að vera með. Landamæraeftirlit verður þó í lágmarki og áhugaverðir viðburðir í nágrenni hverfisins fá einnig að fljóta með.</p>
     <h2>Hvað fer á síðuna?</h2>
     <p>Viðburðir sem eru opnir almenningi og eiga erindi við fólk í hverfinu, hvort sem þeir eru stórir eða smáir. Lokaðir fundir og einkasamkvæmi fara ekki á síðuna, og ekki heldur auglýsingar, tilboð eða annað þess háttar. Tilkynningar efst á forsíðunni eru fyrir það sem varðar marga í hverfinu í einhvern tíma, svo sem lokanir gatna eða fjáröflun hverfisfélaga.</p>
     <h2>Senda ábendingu</h2>
