@@ -1,6 +1,6 @@
 {
   "name": "Hlíðapósturinn",
-  "description": "Viðburðir, nýir staðir og annað markvert í Hlíðunum í Reykjavík, tekið saman einu sinni í viku.",
+  "description": "Viðburðir og annað markvert sem er að gerast í Hlíðunum í Reykjavík.",
   "tipEmail": "abendingar@example.is",
   "signupAction": "",
   "showDirectory": false,
