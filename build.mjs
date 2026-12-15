@@ -282,7 +282,7 @@ function layout({ page, title, root, hero, main }) {
 ${main}
   </main>
   <footer class="foot">
-    <div>${esc(site.name)} — vikuleg samantekt fyrir hverfið.</div>
+    <div>${esc(site.name)}</div>
     <div class="foot-links">
       <a href="${root}lidnir/">Eldra efni</a>
       <a href="${root}um/">Um síðuna</a>
@@ -466,7 +466,7 @@ ${site.showDirectory ? `    <h2>Þjónustuskráin</h2>
 ` : ""}${site.signupAction ? `    <h2>Póstlistinn</h2>
     <p>Einn póstur í viku með því sem er framundan. Hægt er að afskrá sig hvenær sem er.</p>
 ` : ""}  </div>`;
-  pages.um = layout({ page: "um", title: "Um", root: "../", hero: pageHero("Um " + site.name, "Hverfisvefur fyrir Hlíðarnar."), main });
+  pages.um = layout({ page: "um", title: "Um", root: "../", hero: pageHero("Um " + site.name, "Hverfisvefur fyrir Hlíðarnar"), main });
 }
 
 // ---------- write ----------
