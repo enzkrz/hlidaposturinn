@@ -467,7 +467,6 @@ ${list.map((r) => {
     <h2>Hvað fer á síðuna?</h2>
     <p>Viðburðir sem eru opnir almenningi og eiga erindi við fólk í hverfinu, hvort sem þeir eru stórir eða smáir. Lokaðir fundir og einkasamkvæmi fara ekki á síðuna, og ekki heldur auglýsingar, tilboð eða annað þess háttar. Tilkynningar efst á forsíðunni eru fyrir það sem varðar marga í hverfinu í einhvern tíma, svo sem lokanir gatna eða fjáröflun hverfisfélaga.</p>
     <h2>Hverfið á Facebook</h2>
-    <p>Í hverfishópunum á Facebook ræða íbúar saman, spyrja ráða og láta vita af því sem er að gerast:</p>
     <ul class="links">
       <li><a href="https://www.facebook.com/groups/482409605652704">Hlíðar – besta hverfið!</a></li>
       <li><a href="https://www.facebook.com/groups/1802543106645063">Upplýsingataflan – Hlíðar, Holt og Norðurmýri</a></li>
