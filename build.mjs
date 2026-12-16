@@ -466,6 +466,13 @@ ${list.map((r) => {
     <p>Innan þeirra eru Norðurmýri, Holtin, Klambratún, Hlíðarnar og Suðurhlíðar, svæðið við Hlemm og Öskjuhlíð með Perlunni og Nauthólsvík. Hlíðarendahverfið fær einnig að vera með. Landamæraeftirlit verður þó í lágmarki og áhugaverðir viðburðir í nágrenni hverfisins fá einnig að fljóta með.</p>
     <h2>Hvað fer á síðuna?</h2>
     <p>Viðburðir sem eru opnir almenningi og eiga erindi við fólk í hverfinu, hvort sem þeir eru stórir eða smáir. Lokaðir fundir og einkasamkvæmi fara ekki á síðuna, og ekki heldur auglýsingar, tilboð eða annað þess háttar. Tilkynningar efst á forsíðunni eru fyrir það sem varðar marga í hverfinu í einhvern tíma, svo sem lokanir gatna eða fjáröflun hverfisfélaga.</p>
+    <h2>Hverfið á Facebook</h2>
+    <p>Í hverfishópunum á Facebook ræða íbúar saman, spyrja ráða og láta vita af því sem er að gerast:</p>
+    <ul class="links">
+      <li><a href="https://www.facebook.com/groups/482409605652704">Hlíðar – besta hverfið!</a></li>
+      <li><a href="https://www.facebook.com/groups/1802543106645063">Upplýsingataflan – Hlíðar, Holt og Norðurmýri</a></li>
+      <li><a href="https://www.facebook.com/groups/1980376552077680">Gefins og endurnýtt í 105 – ekkert til sölu</a></li>
+    </ul>
     <h2>Senda ábendingu</h2>
     <p>Veistu um viðburð, opnun eða eitthvað annað sem er að gerast í hverfinu? Sendu línu á <a href="mailto:${esc(site.tipEmail)}">${esc(site.tipEmail)}</a> og nefndu hvað, hvar og hvenær.</p>
 ${site.showDirectory ? `    <h2>Þjónustuskráin</h2>
