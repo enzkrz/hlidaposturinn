@@ -183,7 +183,7 @@ details[open] .chev { margin-top: 3px; transform: rotate(-135deg); }
 .year-break::before, .year-break::after { content: ""; flex: 1; height: 2px; border-radius: 1px; background: var(--yellow); }
 
 /* Filters set [hidden]; make sure no display rule on cards or groups overrides it. */
-.card[hidden], .group[hidden], .year-break[hidden] { display: none !important; }
+.card[hidden], .group[hidden], .year-break[hidden], .day-empty[hidden] { display: none !important; }
 .hero-none { padding: 0; border-bottom: 0; }
 
 /* Notices (tilkynningar): short-lived practical info, e.g. road closures. */
@@ -318,3 +318,5 @@ body { background: var(--page); }
 .day:has(.day-rel) { gap: 0.45em; }
 .day.is-today .day-rel { display: inline-flex; align-items: center; gap: 0.4em; }
 .day.is-today .day-rel::before { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--yellow); }
+.day-empty { margin: 0 0 18px; padding: 14px 18px; border: 1px dashed var(--line, #d9d3c8); border-radius: 12px; color: var(--ink-muted); font-size: 15px; }
+.day-empty a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
