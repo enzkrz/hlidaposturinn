@@ -141,6 +141,8 @@ details[open] .chev { margin-top: 3px; transform: rotate(-135deg); }
 .prose p { color: var(--ink-muted); font-size: 16px; }
 .prose p + p { margin-top: 10px; }
 .prose a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.prose .links { margin: 8px 0 0; padding-left: 1.2em; color: var(--ink-muted); }
+.prose .links li { margin: 4px 0; }
 
 /* footer */
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 48px; padding: 40px var(--gutter) 48px; font-size: 13px; color: var(--ink-faint); }
