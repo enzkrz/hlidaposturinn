@@ -29,28 +29,30 @@
       var s = document.createElement("span"); s.className = "day-sep"; s.textContent = "·";
       h.append(r, s, label.toLowerCase());
     });
+    // Build today's "Í dag" heading in the browser, at the top of a week group.
+    var makeToday = function (g) {
+      var WD = ["Sunnudagur", "Mánudagur", "Þriðjudagur", "Miðvikudagur", "Fimmtudagur", "Föstudagur", "Laugardagur"];
+      var MO = ["janúar", "febrúar", "mars", "apríl", "maí", "júní", "júlí", "ágúst", "september", "október", "nóvember", "desember"];
+      var dd = new Date(today + "T12:00:00Z");
+      var label = WD[dd.getUTCDay()] + " " + dd.getUTCDate() + ". " + MO[dd.getUTCMonth()];
+      var th = document.createElement("h3");
+      th.className = "day is-today"; th.dataset.day = today; th.dataset.label = label;
+      var r1 = document.createElement("span"); r1.className = "day-rel"; r1.textContent = "Í dag";
+      var s1 = document.createElement("span"); s1.className = "day-sep"; s1.textContent = "·";
+      th.append(r1, s1, label.toLowerCase());
+      g.insertBefore(th, g.querySelector(".week").nextSibling);
+      return th;
+    };
     // Events that started before today and are still on go under today's heading, as in a fresh build.
     var still = [].filter.call(document.querySelectorAll('.group:not([data-group="running"]) .card[data-date]'), function (c) {
       return c.dataset.date < today;
     });
     if (still.length) {
-      var th = document.querySelector(".day.is-today");
-      if (!th) {
-        var WD = ["Sunnudagur", "Mánudagur", "Þriðjudagur", "Miðvikudagur", "Fimmtudagur", "Föstudagur", "Laugardagur"];
-        var MO = ["janúar", "febrúar", "mars", "apríl", "maí", "júní", "júlí", "ágúst", "september", "október", "nóvember", "desember"];
-        var dd = new Date(today + "T12:00:00Z");
-        var label = WD[dd.getUTCDay()] + " " + dd.getUTCDate() + ". " + MO[dd.getUTCMonth()];
-        th = document.createElement("h3");
-        th.className = "day is-today"; th.dataset.day = today; th.dataset.label = label;
-        var r1 = document.createElement("span"); r1.className = "day-rel"; r1.textContent = "Í dag";
-        var s1 = document.createElement("span"); s1.className = "day-sep"; s1.textContent = "·";
-        th.append(r1, s1, label.toLowerCase());
-        var g = still[0].closest(".group");
-        g.insertBefore(th, g.querySelector(".week").nextSibling);
-      }
+      var th = document.querySelector(".day.is-today") || makeToday(still[0].closest(".group"));
       var after = th;
       still.forEach(function (c) { after.after(c); after = c; });
     }
+    [].forEach.call(document.querySelectorAll(".day-empty"), function (p) { if (p.dataset.day < today) p.remove(); });
     // A new week has started since the build: "Næsta vika" is now "Þessi vika".
     if (monday(t) > monday(dayN(built))) {
       var next = document.querySelector('.group[data-group="next"]');
@@ -61,8 +63,17 @@
       }
       if (cur) [].forEach.call(cur.querySelectorAll(".card"), function (c) { c.dataset.week = "this"; });
     }
+    // Nothing on today: say so, as a fresh build would.
+    var cur2 = document.querySelector('.group[data-group="this"]');
+    if (cur2 && !document.querySelector(".day.is-today")) {
+      var h0 = makeToday(cur2), p0 = document.createElement("p"), a0 = document.createElement("a");
+      p0.className = "day-empty"; p0.dataset.day = today; p0.textContent = "Ekkert er skráð í dag. ";
+      var tip = document.querySelector('a[href^="mailto:"]');
+      a0.href = tip ? tip.getAttribute("href") : "#"; a0.textContent = "Veistu um eitthvað?";
+      p0.appendChild(a0); h0.after(p0);
+    }
     [].forEach.call(document.querySelectorAll(".group"), function (g) {
-      if (!g.querySelector(".card")) g.remove();
+      if (!g.querySelector(".card, .day-empty")) g.remove();
     });
   }
 
@@ -80,10 +91,13 @@
       cards.forEach(function (c) {
         c.hidden = !(f === "all" || (f === "this" && c.dataset.week === "this") || (f === "course" && c.dataset.course === "1"));
       });
-      groups.forEach(function (g) { g.hidden = !g.querySelector(".card:not([hidden])"); });
+      var quiet = document.querySelector(".day-empty");
+      if (quiet) quiet.hidden = f === "course";
+      groups.forEach(function (g) { g.hidden = !g.querySelector(".card:not([hidden])") && !(quiet && !quiet.hidden && g.contains(quiet)); });
       // A day heading is shown only while at least one of its cards is visible.
       [].forEach.call(document.querySelectorAll(".day"), function (d) {
         var el = d.nextElementSibling, any = false;
+        if (el && el.classList.contains("day-empty")) { d.hidden = el.hidden; return; }
         while (el && !el.classList.contains("day") && !el.classList.contains("year-break")) {
           if (el.classList.contains("card") && !el.hidden) { any = true; break; }
           el = el.nextElementSibling;

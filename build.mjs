@@ -189,6 +189,10 @@ function imgSize(name) {
 }
 
 // Day heading shown above the cards of one day (weekends and holidays tinted, today marked).
+function emptyToday() {
+  return dayHeading(TODAY) + `      <p class="day-empty" data-day="${TODAY}">Ekkert er skráð í dag. <a href="mailto:${esc(site.tipEmail)}">Veistu um eitthvað?</a></p>\n`;
+}
+
 function dayHeading(date) {
   const n = toDay(date);
   const weekend = [0, 6].includes(dow(n)) || isHoliday(date);
@@ -327,7 +331,7 @@ const pages = {};
   const heading = { this: "Þessi vika", next: "Næsta vika", later: "Síðar", running: "Námskeið í gangi" };
   const horizon = todayN + 7;
   const sections = Object.entries(groups)
-    .filter(([, list]) => list.length)
+    .filter(([k, list]) => list.length || k === "this")
     .map(([k, list]) => `
     <section class="group" data-group="${k}">
       <h2 class="week">${heading[k]}</h2>
@@ -335,7 +339,10 @@ ${(() => {
         // A thin "2027" divider where the list crosses into a later year.
         let yr = +TODAY.slice(0, 4);
         let prev = "";
-        return list.map((e) => {
+        // Nothing on today: say so under "Í dag" rather than jumping straight to tomorrow.
+        const quiet = k === "this" && !list.some((e) => toDay(e.date) <= todayN);
+        if (quiet) prev = TODAY;
+        return (quiet ? emptyToday() : "") + list.map((e) => {
           const n = toDay(e.date);
           // An event that started earlier and is still on (e.g. a weekend market) sits under today.
           const hd = n < todayN ? TODAY : e.date;
