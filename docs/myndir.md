@@ -27,3 +27,14 @@ Hugmynd að sérsíðu þar sem íbúar senda inn myndir úr hverfinu, svo smám
 - Byrja eftir opnun síðunnar og smátt, með nokkrum myndum á mánuði.
 - Hugsanlega með þema, t.d. „Snjór í Hlíðunum“ eða „Uppáhaldsstaðurinn minn“.
 - Fyrstu myndirnar mætti leggja til sjálfur, til að sýna tóninn.
+
+## Gamlar myndir úr hverfinu
+
+Ljósmyndasafn Reykjavíkur á flottar gamlar myndir úr Hlíðunum, en birting á hverri mynd kostar hátt í 6.000 krónur. Það gengur ekki fyrir síðuna. Aðrar leiðir:
+
+- **Hlekkir á myndir hjá safninu.** Ókeypis að vísa á mynd á vef safnsins, t.d. „Klambratún um 1960 →“. Gæti orðið lítill kafli, „Hlíðarnar áður fyrr“, með slíkum hlekkjum.
+- **Spyrja safnið.** Hvort hægt sé að fá nokkrar myndir á lægra verði eða gegn tilvísun, þar sem síðan er ekki rekin í hagnaðarskyni.
+- **Wikimedia Commons.** Gamlar Reykjavíkurmyndir með frjálsu leyfi má birta með nafni ljósmyndara og leyfis. Skoða þarf hverja mynd fyrir sig.
+- **Myndir frá íbúum.** Gamlar fjölskyldumyndir af götum hverfisins, með leyfi eigenda. Gætu orðið verðmætasti hluti safnsins.
+
+Skilmálar hvers safns og leyfi hverrar myndar ráða alltaf.
