@@ -330,14 +330,14 @@ const pages = {};
   }
   const heading = { this: "Þessi vika", next: "Næsta vika", later: "Síðar", running: "Námskeið í gangi" };
   const horizon = todayN + 7;
+  // A thin "2027" divider where the list crosses into a later year: once for the whole list, not per week group.
+  let yr = +TODAY.slice(0, 4);
   const sections = Object.entries(groups)
     .filter(([k, list]) => list.length || k === "this")
     .map(([k, list]) => `
     <section class="group" data-group="${k}">
       <h2 class="week">${heading[k]}</h2>
 ${(() => {
-        // A thin "2027" divider where the list crosses into a later year.
-        let yr = +TODAY.slice(0, 4);
         let prev = "";
         // Nothing on today: say so under "Í dag" rather than jumping straight to tomorrow.
         const quiet = k === "this" && !list.some((e) => toDay(e.date) <= todayN);
